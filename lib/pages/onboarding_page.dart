@@ -26,7 +26,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
           'Filter by price, location and facilities to find exactly what you need.',
     },
     {
-      'image': 'assets/images/onboarding3.png',
+      'image': 'assets/images/onboarding.png',
       'title': 'Meet Your Roommates',
       'text':
           'Connect with trusted tenants and owners and move in with confidence.',
