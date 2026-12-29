@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../theme/theme.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -57,9 +58,9 @@ class _OnboardingPageState extends State<OnboardingPage> {
   @override
   Widget build(BuildContext context) {
     final bool isLast = currentPage == pages.length - 1;
+    final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFEAF3FB),
       body: SafeArea(
         child: Column(
           children: [
@@ -88,8 +89,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: const Color(0xFF5E83A0)
-                                    .withValues(alpha: 0.15),
+                                color: kPrimary.withValues(alpha: 0.15),
                                 blurRadius: 30,
                                 offset: const Offset(0, 12),
                               ),
@@ -108,20 +108,15 @@ class _OnboardingPageState extends State<OnboardingPage> {
                         Text(
                           page['title']!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
-                            fontSize: 26,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF1E2A3A),
-                          ),
+                          style: textTheme.headlineMedium,
                         ),
                         const SizedBox(height: 12),
                         Text(
                           page['text']!,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: textTheme.bodySmall?.copyWith(
                             fontSize: 15,
                             height: 1.5,
-                            color: Color(0xFF3F4A5A),
                           ),
                         ),
                       ],
@@ -130,9 +125,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 },
               ),
             ),
-
             const SizedBox(height: 16),
-
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: List.generate(pages.length, (index) {
@@ -143,42 +136,24 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   width: active ? 28 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: active
-                        ? const Color(0xFF5E83A0)
-                        : const Color(0xFFA9BACB),
+                    color: active ? kPrimary : kInactive,
                     borderRadius: BorderRadius.circular(4),
                   ),
                 );
               }),
             ),
-
             const SizedBox(height: 24),
-
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 28),
               child: SizedBox(
                 width: double.infinity,
                 height: 52,
                 child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF5E83A0),
-                    foregroundColor: Colors.white,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(15),
-                    ),
-                  ),
                   onPressed: nextPage,
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        isLast ? 'Get Started' : 'Next',
-                        style: const TextStyle(
-                          fontSize: 15,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
+                      Text(isLast ? 'Get Started' : 'Next'),
                       const SizedBox(width: 8),
                       const Icon(Icons.arrow_forward_rounded, size: 20),
                     ],
@@ -186,7 +161,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 ),
               ),
             ),
-
             const SizedBox(height: 32),
           ],
         ),
