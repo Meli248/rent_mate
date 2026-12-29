@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../theme/theme.dart';
 
 class MyTextFormField extends StatefulWidget {
   const MyTextFormField({
@@ -46,7 +45,7 @@ class _MyTextFormFieldState extends State<MyTextFormField> {
                     },
                     icon: Icon(
                       hidden ? Icons.visibility_off : Icons.visibility,
-                      color: kPrimary,
+                      color: Color(0xFF5E83A0),
                     ),
                   )
                 : null,

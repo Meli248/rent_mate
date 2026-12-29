@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../theme/theme.dart';
+
 import '../widgets/button_widget.dart';
 import '../widgets/textformfield_widget.dart';
 
@@ -120,7 +120,10 @@ class _SignupPageState extends State<SignupPage> {
                               child: Text.rich(
                                 TextSpan(
                                   text: 'Already have an account? ',
-                                  style: TextStyle(fontSize: 13, color: kGrey),
+                                  style: TextStyle(
+                                    fontSize: 13,
+                                    color: Color(0xFF3F4A5A),
+                                  ),
                                   children: [
                                     TextSpan(
                                       text: 'Sign in',

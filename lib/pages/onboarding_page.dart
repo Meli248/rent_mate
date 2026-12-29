@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../theme/theme.dart';
 
 class OnboardingPage extends StatefulWidget {
   const OnboardingPage({super.key});
@@ -17,20 +16,17 @@ class _OnboardingPageState extends State<OnboardingPage> {
     {
       'image': 'assets/images/onboarding1.png',
       'title': 'Find Your Perfect Room',
-      'text':
-          'Browse rooms, flats and apartments across Kathmandu, all in one place.',
+      'text': 'Browse rooms, flats and apartments across Kathmandu, all in one place.',
     },
     {
       'image': 'assets/images/onboarding2.png',
       'title': 'Search Smarter',
-      'text':
-          'Filter by price, location and facilities to find exactly what you need.',
+      'text': 'Filter by price, location and facilities to find exactly what you need.',
     },
     {
       'image': 'assets/images/onboarding.png',
       'title': 'Meet Your Roommates',
-      'text':
-          'Connect with trusted tenants and owners and move in with confidence.',
+      'text': 'Connect with trusted tenants and owners and move in with confidence.',
     },
   ];
 
@@ -89,7 +85,8 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             shape: BoxShape.circle,
                             boxShadow: [
                               BoxShadow(
-                                color: kPrimary.withValues(alpha: 0.15),
+                                color: Color(0xFF5E83A0)
+                                    .withValues(alpha: 0.15),
                                 blurRadius: 30,
                                 offset: const Offset(0, 12),
                               ),
@@ -136,7 +133,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                   width: active ? 28 : 8,
                   height: 8,
                   decoration: BoxDecoration(
-                    color: active ? kPrimary : kInactive,
+                    color: active ? Color(0xFF5E83A0) : Color(0xFFA9BACB),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 );

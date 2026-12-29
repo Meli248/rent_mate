@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rent_mate/models/dummy_data.dart';
-import 'package:rent_mate/models/roommate_mode.dart';
 import 'package:rent_mate/widgets/property_card.dart';
 
 class HomePage extends StatelessWidget {
