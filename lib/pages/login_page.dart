@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../theme/theme.dart';
 import '../widgets/button_widget.dart';
 import '../widgets/textformfield_widget.dart';
 
@@ -34,8 +35,9 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFEAF3FB),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -58,21 +60,11 @@ class _LoginPageState extends State<LoginPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
-                          'Welcome back',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF1E2A3A),
-                          ),
-                        ),
+                        Text('Welcome back', style: textTheme.titleLarge),
                         const SizedBox(height: 4),
-                        const Text(
+                        Text(
                           'Rooms, flats & roommates across Kathmandu',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF3F4A5A),
-                          ),
+                          style: textTheme.bodySmall,
                         ),
                         const SizedBox(height: 20),
                         MyTextFormField(
@@ -104,10 +96,7 @@ class _LoginPageState extends State<LoginPage> {
                             onPressed: () {},
                             child: const Text(
                               'Forgot Password?',
-                              style: TextStyle(
-                                fontSize: 12,
-                                color: Color(0xFF3F4A5A),
-                              ),
+                              style: TextStyle(fontSize: 12),
                             ),
                           ),
                         ),
@@ -115,17 +104,16 @@ class _LoginPageState extends State<LoginPage> {
                         const SizedBox(height: 8),
                         Center(
                           child: GestureDetector(
-                            onTap: () =>
-                                Navigator.pushReplacementNamed(context, '/signup'),
-                            child: Padding(
+                            onTap: () => Navigator.pushReplacementNamed(
+                              context,
+                              '/signup',
+                            ),
+                            child: const Padding(
                               padding: EdgeInsets.symmetric(vertical: 8),
-                              child: RichText(
-                                text: const TextSpan(
+                              child: Text.rich(
+                                TextSpan(
                                   text: "Don't have an account? ",
-                                  style: TextStyle(
-                                    fontSize: 13,
-                                    color: Color(0xFF3F4A5A),
-                                  ),
+                                  style: TextStyle(fontSize: 13, color: kGrey),
                                   children: [
                                     TextSpan(
                                       text: 'Sign Up',
