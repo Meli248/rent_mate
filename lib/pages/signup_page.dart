@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../widgets/button_widget.dart';
 import '../widgets/textformfield_widget.dart';
 
@@ -36,8 +37,9 @@ class _SignupPageState extends State<SignupPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFEAF3FB),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -60,21 +62,14 @@ class _SignupPageState extends State<SignupPage> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Create your account',
-                          style: TextStyle(
-                            fontSize: 22,
-                            fontWeight: FontWeight.bold,
-                            color: Color(0xFF1E2A3A),
-                          ),
+                          style: textTheme.titleLarge,
                         ),
                         const SizedBox(height: 4),
-                        const Text(
+                        Text(
                           'Rooms, flats & roommates across Kathmandu.',
-                          style: TextStyle(
-                            fontSize: 12,
-                            color: Color(0xFF3F4A5A),
-                          ),
+                          style: textTheme.bodySmall,
                         ),
                         const SizedBox(height: 20),
                         MyTextFormField(
@@ -116,13 +111,15 @@ class _SignupPageState extends State<SignupPage> {
                         const SizedBox(height: 8),
                         Center(
                           child: GestureDetector(
-                            onTap: () =>
-                                Navigator.pushReplacementNamed(context, '/login'),
-                            child: Padding(
+                            onTap: () => Navigator.pushReplacementNamed(
+                              context,
+                              '/login',
+                            ),
+                            child: const Padding(
                               padding: EdgeInsets.symmetric(vertical: 8),
-                              child: RichText(
-                                text: const TextSpan(
-                                  text: "Already have an account? ",
+                              child: Text.rich(
+                                TextSpan(
+                                  text: 'Already have an account? ',
                                   style: TextStyle(
                                     fontSize: 13,
                                     color: Color(0xFF3F4A5A),

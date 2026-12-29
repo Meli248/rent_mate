@@ -20,26 +20,20 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      backgroundColor: const Color(0xFFEAF3FB),
       body: Center(
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Image.asset('assets/images/logo.png', width: 150),
             const SizedBox(height: 24),
-            const Text(
-              'RentMates',
-              style: TextStyle(
-                fontSize: 34,
-                fontWeight: FontWeight.bold,
-                color: Color(0xFF1E2A3A),
-              ),
-            ),
+            Text('RentMates', style: textTheme.headlineLarge),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Rooms, flats & roommates across Kathmandu',
-              style: TextStyle(fontSize: 14, color: Color(0xFF3F4A5A)),
+              style: textTheme.bodySmall?.copyWith(fontSize: 14),
             ),
           ],
         ),
